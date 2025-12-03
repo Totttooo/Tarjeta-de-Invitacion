@@ -1,0 +1,190 @@
+/* -------------------------------------
+   1. ESTRUCTURA BASE (Oscura y Profunda)
+------------------------------------- */
+body {
+    background-color: #080a0c; 
+    color: #949494; 
+    font-family: 'Playfair Display', serif; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px 10px;
+    overflow-x: hidden; /* Evita scroll horizontal */
+}
+
+.fondo-textura {
+    /* Degradado radial para dar foco al centro */
+    background-image: radial-gradient(circle at center, #1a2029 0%, #050608 100%);
+}
+
+.tarjeta {
+    width: 100%;
+    max-width: 400px;
+    min-height: 750px; 
+    position: relative;
+    background-color: rgba(49, 49, 49, 0.7); 
+    box-shadow: 0 10px 40px rgba(97, 94, 94, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.05); /* Borde casi invisible */
+    overflow: hidden; 
+    text-align: center;
+}
+
+/* -------------------------------------
+   2. LLUVIA DE ORO (PARTÍCULAS CSS)
+   La magia está aquí: Creamos cientos de sombras 
+   desde un solo pixel para simular polvo.
+------------------------------------- */
+.particulas-oro {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none; /* Para que puedas dar clic en el botón */
+}
+
+.particulas-oro::before, .particulas-oro::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: transparent;
+    opacity: 0.8;
+    animation: brillo-polvo 4s infinite alternate;
+}
+
+/* GRUPO SUPERIOR (Lluvia cayendo desde arriba) */
+.particulas-oro::before {
+    top: 0;
+    left: 0;
+    /* Coordenadas aleatorias generadas para el efecto */
+    box-shadow: 
+        20px 10px #f0f0f0, 50px 30px #c0c0c0, 80px 15px #f0f0f0,
+        120px 40px #c0c0c0, 150px 10px #f0f0f0, 200px 50px #c0c0c0,
+        250px 20px #f0f0f0, 300px 40px #c0c0c0, 340px 10px #f0f0f0,
+        30px 60px #c0c0c0, 100px 80px #f0f0f0, 180px 70px #c0c0c0,
+        220px 90px #f0f0f0, 310px 60px #c0c0c0, 380px 80px #f0f0f0,
+        10px 120px rgba(190, 190, 190, 1), 390px 110px rgba(192, 192, 192, 0.5),
+        150px 150px rgba(190, 190, 190, 1); /* Se desvanecen hacia el centro */
+}
+
+/* GRUPO INFERIOR (Lluvia subiendo desde abajo) */
+.particulas-oro::after {
+    bottom: 0;
+    right: 0;
+    box-shadow: 
+        -20px -10px #f0f0f0, -60px -40px #c0c0c0, -90px -20px #f0f0f0,
+        -130px -50px #c0c0c0, -180px -15px #f0f0f0, -220px -40px #c0c0c0,
+        -280px -25px #f0f0f0, -320px -50px #c0c0c0, -360px -15px #f0f0f0,
+        -40px -80px #c0c0c0, -110px -90px #f0f0f0, -200px -70px #c0c0c0,
+        -300px -100px rgba(192, 192, 192, 0.5), -150px -130px rgba(192, 192, 192, 0.3);
+}
+
+@keyframes brillo-polvo {
+    0% { opacity: 0.4; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1.1); }
+}
+
+/* -------------------------------------
+   3. TIPOGRAFÍA Y CONTENIDO
+------------------------------------- */
+.contenido-texto {
+    position: relative;
+    z-index: 10; /* Encima de las partículas */
+    padding: 60px 20px;
+}
+
+.corona-minimal {
+    font-size: 3em;
+    color: #f0f0f0; /* Plateado brillante */
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); /* Sombra blanca/plata */
+}
+
+h1.nombre {
+    font-family: 'Cinzel', serif; 
+    font-size: 3.5em; 
+    font-weight: 400; 
+    letter-spacing: 8px; 
+    margin: 10px 0;
+    color: #ffffff;
+    text-transform: uppercase;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.te-invita {
+    font-size: 0.9em;
+    letter-spacing: 4px;
+    margin-top: 20px;
+    color: #aaaaaa;
+    text-transform: uppercase;
+}
+
+.separador {
+    width: 50px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #f0f0f0, transparent);
+    margin: 20px auto;
+}
+
+.frase-especial {
+    font-family: 'Cormorant Garamond', serif; 
+    font-style: italic;
+    font-size: 2em;
+    color: #e0e0e0;
+    margin: 10px 0 40px 0;
+}
+
+.datos {
+    margin-bottom: 40px;
+}
+.datos p {
+    font-family: 'Cinzel', serif;
+    font-size: 1.2em;
+    letter-spacing: 2px;
+    color: #cccaca; /* Plateado */
+    border: 1px solid rgba(190, 190, 190, 1);
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 2px;
+}
+
+.ubicacion-data {
+    margin-bottom: 50px;
+}
+
+.lugar {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 5px;
+}
+
+/* -------------------------------------
+   4. BOTÓN (Minimalista y Funcional)
+------------------------------------- */
+.boton-ubicacion {
+    display: inline-block;
+    padding: 15px 30px;
+    background: transparent;
+    color: #cccaca; /* Texto Plateado */
+    text-decoration: none;
+    font-weight: bold;
+    border: 1px solid #bebebe; /* Borde Plateado */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.9em;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.boton-ubicacion:hover {
+    background: rgba(192, 192, 192, 0.1);
+    box-shadow: 0 0 15px rgba(192, 192, 192, 0.2);
+    transform: translateY(-2px);
+}
